@@ -74,7 +74,7 @@ Durante este projeto estou estudando:
 - [x] Remover produtos
 - [ ] API REST com ASP.NET Core
   - [x] Criar o projeto ASP.NET Core Web API
-  - [ ] Configurar a injecao de dependencia para `ConnectionFactory`, repositorio e service
+  - [x] Configurar a injecao de dependencia para `ConnectionFactory`, repositorio e service
   - [ ] Criar endpoints `GET`, `POST`, `PUT` e `DELETE` para produtos
   - [ ] Criar DTOs e validar os dados recebidos pela API
   - [ ] Documentar e testar os endpoints com Swagger
