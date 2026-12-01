@@ -19,9 +19,9 @@ public class ProdutoService
             throw new ArgumentException("O nome do produto é obrigatório.");
         }
 
-        if (preco < 0)
+        if (preco <= 0)
         {
-            throw new ArgumentException("O preço não pode ser negativo.");
+            throw new ArgumentException("O preço não pode ser zero ou negativo.");
         }
 
         Produto produto = new Produto
@@ -61,9 +61,9 @@ public class ProdutoService
             throw new ArgumentException("O id do produto é obrigatório.");
         }
 
-        if (preco < 0)
+        if (preco <= 0)
         {
-            throw new ArgumentException("O preço não pode ser negativo.");
+            throw new ArgumentException("O preço não pode ser zero ou negativo.");
         }
     }
 }
