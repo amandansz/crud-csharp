@@ -1,7 +1,7 @@
 using crud.Models;
 using crud.Services;
 using Microsoft.AspNetCore.Mvc;
-
+using Api.DTOs;
 namespace Api.Controllers;
 
 // Indica que esta classe é um Controller de API
@@ -23,5 +23,17 @@ public class ProdutosController : ControllerBase
     public ActionResult<List<Produto>> Listar()
     {
         return Ok(produtoService.ListarProdutos());
+    }
+
+    [HttpPost]
+    public ActionResult<Produto> Criar([FromBody] CriarProdutoDto dto)
+    {
+        if (dto.Preco is not decimal preco)
+        {
+            return BadRequest("O preço é obrigatório.");
+        }
+
+        Produto produto = produtoService.Criar(dto.Nome, preco);
+        return StatusCode(201, produto);
     }
 }

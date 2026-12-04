@@ -12,7 +12,7 @@ public class ProdutoService
         this.produtoRepository = produtoRepository;
     }
 
-    public void Criar(string nome, decimal preco)
+    public Produto Criar(string nome, decimal preco)
     {
         if (string.IsNullOrWhiteSpace(nome))
         {
@@ -31,6 +31,7 @@ public class ProdutoService
         };
 
         produtoRepository.Criar(produto);
+        return produto;
     }
 
     public List<Produto> ListarProdutos()
